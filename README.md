@@ -46,13 +46,31 @@ Cart and checkout (`tests/checkout.spec.ts`), 4 tests:
 
 The whole suite was run twice. Each run used clean browser contexts.
 
-| Run | Result |
-|---|---|
-| Run 1 | 20 passed (10 Chromium, 10 Firefox) |
-| Run 2 | 20 passed (10 Chromium, 10 Firefox) |
+| Run | Result | Time |
+|---|---|---|
+| Run 1 | 20 passed (10 Chromium, 10 Firefox) | 42.5s |
+| Run 2 | 20 passed (10 Chromium, 10 Firefox) | 38.0s |
 
-The output and HTML reports are in the `evidence` folder.
+The HTML report shows 20 passed, 0 failed, 0 flaky and 0 skipped.
 No failures or blockers were seen.
+
+Run 1:
+
+![Run 1](evidence/run1.png)
+
+Run 2:
+
+![Run 2](evidence/run2.png)
+
+Files in the `evidence` folder:
+- `run1.txt` and `run2.txt`: the terminal output of each run
+- `run1.png` and `run2.png`: screenshots of that output
+- `report1` and `report2`: the HTML report of each run
+- `report.pdf`: a printout of the HTML report
+
+## Scenario documentation
+
+The `features` folder describes the tests in Gherkin. These files are documentation only and are not run by Cucumber.
 
 ## Design decisions
 
@@ -65,6 +83,7 @@ No failures or blockers were seen.
 - Only 2 demo users are used (standard and locked out).
 - Only one product (Sauce Labs Backpack) is used.
 - Only Chromium and Firefox are covered, not Safari.
+- The test order differs between runs because tests run in parallel with 2 workers.
 
 ## Follow up items
 
