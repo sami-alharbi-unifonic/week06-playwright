@@ -1,11 +1,14 @@
 {
   "name": "week06-playwright",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {},
-  "keywords": [],
-  "author": "",
+  "description": "Playwright tests for the Sauce Demo shop: login, cart and checkout on Chromium and Firefox",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "report": "playwright show-report"
+  },
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
