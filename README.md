@@ -9,14 +9,30 @@ You need Node.js installed.
 ```bash
 npm install
 npx playwright install
-npx playwright test
+npm test
 ```
 
 To see the HTML report after a run:
 
 ```bash
-npx playwright show-report
+npm run report
 ```
+
+To run one browser only:
+
+```bash
+npm run test:chromium
+npm run test:firefox
+```
+
+## Code checks
+
+```bash
+npm run lint
+npm run format:check
+```
+
+ESLint (with the Playwright plugin) fails on hard waits such as `waitForTimeout`. Prettier checks the code style. To fix the style automatically, run `npm run format`.
 
 ## What is tested
 
@@ -56,6 +72,8 @@ The whole suite was run twice. Each run used clean browser contexts.
 The HTML report shows 20 passed, 0 failed, 0 flaky and 0 skipped.
 No failures or blockers were seen.
 
+After ESLint and Prettier were added, the suite was run again and 20 passed.
+
 Run 1:
 
 ![Run 1](evidence/run1.png)
@@ -86,6 +104,7 @@ The `features` folder describes the tests in Gherkin. These files are documentat
 - Only 2 demo users are used (standard and locked out).
 - Only one product (Sauce Labs Backpack) is used.
 - Only Chromium and Firefox are covered, not Safari.
+- The expected tax and total are typed in by hand for the one product.
 - The test order differs between runs because tests run in parallel with 2 workers.
 
 ## Follow up items
