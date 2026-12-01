@@ -28,17 +28,13 @@ test.describe('Authentication', () => {
   test('username is required', async ({ page, login, users }) => {
     await login('', users.standard.password);
 
-    await expect(page.getByTestId('error')).toHaveText(
-      'Epic sadface: Username is required',
-    );
+    await expect(page.getByTestId('error')).toHaveText('Epic sadface: Username is required');
   });
 
   test('password is required', async ({ page, login, users }) => {
     await login(users.standard.username, '');
 
-    await expect(page.getByTestId('error')).toHaveText(
-      'Epic sadface: Password is required',
-    );
+    await expect(page.getByTestId('error')).toHaveText('Epic sadface: Password is required');
   });
 
   test('user can log out', async ({ page, login, users }) => {

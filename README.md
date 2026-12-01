@@ -21,6 +21,7 @@ npx playwright show-report
 ## What is tested
 
 Login and logout (`tests/auth.spec.ts`), 6 tests:
+
 - Standard user can log in
 - Locked out user is rejected
 - Wrong password is rejected
@@ -29,6 +30,7 @@ Login and logout (`tests/auth.spec.ts`), 6 tests:
 - User can log out
 
 Cart and checkout (`tests/checkout.spec.ts`), 4 tests:
+
 - Cart shows the added product and price
 - Checkout requires all fields
 - Overview shows the correct order
@@ -46,8 +48,8 @@ Cart and checkout (`tests/checkout.spec.ts`), 4 tests:
 
 The whole suite was run twice. Each run used clean browser contexts.
 
-| Run | Result | Time |
-|---|---|---|
+| Run   | Result                              | Time  |
+| ----- | ----------------------------------- | ----- |
 | Run 1 | 20 passed (10 Chromium, 10 Firefox) | 42.5s |
 | Run 2 | 20 passed (10 Chromium, 10 Firefox) | 38.0s |
 
@@ -63,6 +65,7 @@ Run 2:
 ![Run 2](evidence/run2.png)
 
 Files in the `evidence` folder:
+
 - `run1.txt` and `run2.txt`: the terminal output of each run
 - `run1.png` and `run2.png`: screenshots of that output
 - `report1` and `report2`: the HTML report of each run
